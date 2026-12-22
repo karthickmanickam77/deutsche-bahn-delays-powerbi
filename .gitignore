@@ -1,0 +1,16 @@
+# Data files are too big for GitHub (>100 MB) – download them from Hugging Face (see README)
+*.parquet
+*.duckdb
+*.duckdb.wal
+
+# Python environment and notebook temp files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Old scratch notebooks and files (kept locally, not published)
+archive/
+
+# Power BI project (.pbip) local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

@@ -1,0 +1,82 @@
+table delays_by_station
+	lineageTag: a5d46b42-3ce7-475b-922a-bbbc1e4fdc64
+
+	measure '% late (station)' = DIVIDE( SUM(delays_by_station[n_late]), SUM(delays_by_station[n_ran]) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1f5e0729-ba21-4bfe-a764-99558c2d8fe3
+
+	column station_name
+		dataType: string
+		lineageTag: 8f2cfc3e-09de-415a-90e8-34972e1f38e1
+		summarizeBy: none
+		sourceColumn: station_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column eva
+		dataType: string
+		lineageTag: eacbbc07-ceee-4e35-81bc-ae50e8ecc97b
+		summarizeBy: none
+		sourceColumn: eva
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_stops
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cd3fa76-76b7-4c6f-b409-addad434ce29
+		summarizeBy: sum
+		sourceColumn: n_stops
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_canceled
+		dataType: int64
+		formatString: 0
+		lineageTag: dce2e653-eb9f-4400-ac1e-b9d36c17798b
+		summarizeBy: sum
+		sourceColumn: n_canceled
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_ran
+		dataType: int64
+		formatString: 0
+		lineageTag: f53fb041-9565-4615-a739-b41bce72958a
+		summarizeBy: sum
+		sourceColumn: n_ran
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cb3111d-3020-4432-a941-0fa4a96e9328
+		summarizeBy: sum
+		sourceColumn: n_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_delay_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e59b504-0c5b-4cf7-9298-30893cd1813d
+		summarizeBy: sum
+		sourceColumn: total_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+	partition delays_by_station = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\PowerBI Projects\db_project\output\delays_by_station.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted headers",{{"n_stops", Int64.Type}, {"n_canceled", Int64.Type}, {"n_ran", Int64.Type}, {"n_late", Int64.Type}, {"total_delay_min", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

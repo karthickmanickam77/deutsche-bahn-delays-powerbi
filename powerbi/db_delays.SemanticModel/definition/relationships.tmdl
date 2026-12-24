@@ -1,0 +1,5 @@
+relationship e5c70599-9904-4889-b4e4-cc471ff364aa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: delays_by_date_hour_category.date
+	toColumn: LocalDateTable_607ae8b2-1920-411f-b69e-8b20bbcb33fd.Date
+

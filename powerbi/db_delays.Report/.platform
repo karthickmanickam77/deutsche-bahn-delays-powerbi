@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "db_delays"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f7b6468-316d-4396-b95b-410d0ebce9dc"
+  }
+}

@@ -1,0 +1,109 @@
+table delays_by_date_hour_category
+	lineageTag: 8abd7f97-9c2d-493b-9af1-b0be65e50675
+
+	measure '% late' = DIVIDE( SUM(delays_by_date_hour_category[n_late]), SUM(delays_by_date_hour_category[n_ran]) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b67b2e62-f88a-41c0-9e52-bdbe5a963e11
+
+	measure 'Avg delay (min)' = DIVIDE( SUM(delays_by_date_hour_category[total_delay_min]), SUM(delays_by_date_hour_category[n_ran]) )
+		lineageTag: 96d1fc2f-1b98-4595-902a-9d873b42783d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cancellation rate' = DIVIDE( SUM(delays_by_date_hour_category[n_canceled]), SUM(delays_by_date_hour_category[n_stops]) )
+		lineageTag: 37cf01f0-cf02-4828-b27a-1014fcb50d4f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3b8c8340-305c-4ab6-abe4-bc5bfdd626bb
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: e5c70599-9904-4889-b4e4-cc471ff364aa
+			defaultHierarchy: LocalDateTable_607ae8b2-1920-411f-b69e-8b20bbcb33fd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c2ad2c1-0ff5-44de-a0f6-950a5a7057e5
+		summarizeBy: sum
+		sourceColumn: hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column train_category
+		dataType: string
+		lineageTag: e565a1d7-3893-466c-8d2e-d421c86f7e41
+		summarizeBy: none
+		sourceColumn: train_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_stops
+		dataType: int64
+		formatString: 0
+		lineageTag: 0242f06c-a6ce-4180-9c45-e03b49efd68c
+		summarizeBy: sum
+		sourceColumn: n_stops
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_canceled
+		dataType: int64
+		formatString: 0
+		lineageTag: ca48b52e-b134-4587-8ec0-bf327cc9fe8f
+		summarizeBy: sum
+		sourceColumn: n_canceled
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_ran
+		dataType: int64
+		formatString: 0
+		lineageTag: b21552ec-7b84-49e1-a293-c45db2b5b344
+		summarizeBy: sum
+		sourceColumn: n_ran
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_late
+		dataType: int64
+		formatString: 0
+		lineageTag: e24ef5c9-d60a-4d4c-8bc9-8a5c020e47bb
+		summarizeBy: sum
+		sourceColumn: n_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_delay_min
+		dataType: int64
+		formatString: 0
+		lineageTag: c600d8d6-3eae-4b72-8255-6f714f0855a5
+		summarizeBy: sum
+		sourceColumn: total_delay_min
+
+		annotation SummarizationSetBy = Automatic
+
+	partition delays_by_date_hour_category = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("D:\PowerBI Projects\db_project\output\delays_by_date_hour_category.csv"), [Delimiter = ",", Columns = 8, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"date", type date}, {"hour", Int64.Type}, {"train_category", type text}, {"n_stops", Int64.Type}, {"n_canceled", Int64.Type}, {"n_ran", Int64.Type}, {"n_late", Int64.Type}, {"total_delay_min", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

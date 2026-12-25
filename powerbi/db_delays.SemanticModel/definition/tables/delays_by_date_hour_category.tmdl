@@ -11,7 +11,15 @@ table delays_by_date_hour_category
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Cancellation rate' = DIVIDE( SUM(delays_by_date_hour_category[n_canceled]), SUM(delays_by_date_hour_category[n_stops]) )
+		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 37cf01f0-cf02-4828-b27a-1014fcb50d4f
+
+	measure '% late prev week' = CALCULATE( [% late], DATEADD( 'Calendar'[Date], -7, DAY ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c0876839-d9fb-4110-b4a5-1aab352039b7
+
+	measure '%late change vs prev week' = [% late] - [% late prev week]
+		lineageTag: f70990d5-e3b9-4d72-a196-e85b37429e75
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -21,11 +29,6 @@ table delays_by_date_hour_category
 		lineageTag: 3b8c8340-305c-4ab6-abe4-bc5bfdd626bb
 		summarizeBy: none
 		sourceColumn: date
-
-		variation Variation
-			isDefault
-			relationship: e5c70599-9904-4889-b4e4-cc471ff364aa
-			defaultHierarchy: LocalDateTable_607ae8b2-1920-411f-b69e-8b20bbcb33fd.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

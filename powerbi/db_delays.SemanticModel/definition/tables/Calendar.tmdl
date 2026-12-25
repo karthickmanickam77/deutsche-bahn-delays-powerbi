@@ -1,0 +1,53 @@
+table Calendar
+	lineageTag: 9d3ff360-1629-43c5-a7e0-a9bbd34498cd
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: dfb20478-ba08-4c20-986c-ece4084c6c17
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		lineageTag: 26fe174b-a77c-43db-9a21-c05c31e1997f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday num'
+		formatString: 0
+		lineageTag: 6190469f-3562-453b-befe-a16421fe7202
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Weekday num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week
+		formatString: 0
+		lineageTag: 283780df-e1de-4678-8cc1-c1ed934b7805
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR( DATE(2026,4,1), DATE(2026,4,30) ),
+				    "Weekday", FORMAT( [Date], "dddd" ),
+				    "Weekday num", WEEKDAY( [Date], 2 ),
+				    "Week", WEEKNUM( [Date], 2 )
+				)
+
+	annotation PBI_Id = 279f26e3fb45413181e53c4ff6948d1c
+

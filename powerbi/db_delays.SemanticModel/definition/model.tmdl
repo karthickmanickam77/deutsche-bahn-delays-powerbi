@@ -13,9 +13,8 @@ annotation PBI_QueryOrder = ["delays_by_date_hour_category","delays_by_station"]
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table delays_by_date_hour_category
-ref table DateTableTemplate_81aad22b-1fdc-478a-ab5d-d474b42daf93
-ref table LocalDateTable_607ae8b2-1920-411f-b69e-8b20bbcb33fd
 ref table delays_by_station
+ref table Calendar
 
 ref cultureInfo en-US
 
